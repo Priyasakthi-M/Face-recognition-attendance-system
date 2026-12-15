@@ -20,7 +20,7 @@ A web-based attendance management system that uses real-time face recognition to
 ![Dashboard](screenshots/dashboard.png)
 
 ### Student Management
-![Students](screenshots/students.png)
+![Students](screenshots/student.png)
 
 ### Attendance
 ![Attendance](screenshots/attendance.png)
