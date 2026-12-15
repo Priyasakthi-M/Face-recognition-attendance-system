@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Live Face Recognition</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>Face Attendance</h2>
+
+        <a href="{{ url_for('main.home') }}">Dashboard</a>
+        <a href="{{ url_for('main.students') }}">Students</a>
+        <a href="{{ url_for('main.attendance') }}">Attendance</a>
+        <a href="{{ url_for('main.camera') }}">Live Camera</a>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Live Face Recognition</h1>
+                <p>
+                    Start your webcam to recognize registered students
+                    and mark attendance automatically.
+                </p>
+            </div>
+        </header>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <!-- Camera Section -->
+        <section class="student-form">
+
+            <h2>Camera Control</h2>
+
+            {% if camera_running %}
+
+                <h3>Camera is running</h3>
+
+                <div style="margin-top: 20px; margin-bottom: 20px;">
+
+                    <img
+                        src="{{ url_for('main.video_feed') }}"
+                        alt="Live face recognition camera"
+                        style="width: 100%; max-width: 720px; border-radius: 10px;"
+                    >
+
+                </div>
+
+                <form
+                    action="{{ url_for('main.stop_camera') }}"
+                    method="POST"
+                >
+                    <button class="btn-primary" type="submit">
+                        Stop Camera
+                    </button>
+                </form>
+
+            {% else %}
+
+                <h3>Camera is stopped</h3>
+
+                <p style="margin: 15px 0;">
+                    Click below to start live face recognition.
+                </p>
+
+                <form
+                    action="{{ url_for('main.start_camera') }}"
+                    method="POST"
+                >
+                    <button class="btn-primary" type="submit">
+                        Start Camera
+                    </button>
+                </form>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

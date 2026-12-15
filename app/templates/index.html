@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Face Attendance Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>Face Attendance</h2>
+
+        <a href="{{ url_for('main.home') }}">Dashboard</a>
+        <a href="{{ url_for('main.students') }}">Students</a>
+        <a href="{{ url_for('main.attendance') }}">Attendance</a>
+        <a href="{{ url_for('main.camera') }}">Live Camera</a>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="header">
+            <h1>Dashboard</h1>
+            <p>Welcome to the Face Recognition Attendance System</p>
+        </header>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="card">
+                <h3>Total Students</h3>
+                <p>{{ stats.total_students }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Today's Attendance</h3>
+                <p>{{ stats.today_attendance }}</p>
+            </div>
+
+        </section>
+
+        <!-- Attendance Table -->
+        <section class="table-container">
+
+            <h2>Recent Attendance</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in attendance %}
+
+                    <tr>
+                        <td>{{ record.student_id }}</td>
+                        <td>{{ record.name }}</td>
+                        <td>{{ record.attendance_date }}</td>
+                        <td>{{ record.attendance_time }}</td>
+                        <td>{{ record.status }}</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5">
+                            No attendance records found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
