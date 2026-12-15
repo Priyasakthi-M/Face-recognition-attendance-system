@@ -14,6 +14,20 @@ A web-based attendance management system that uses real-time face recognition to
 - Student editing and soft deletion.
 - Automated testing using Pytest.
 
+## 📸 Application Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Student Management
+![Students](screenshots/students.png)
+
+### Attendance
+![Attendance](screenshots/attendance.png)
+
+### Face Recognition
+![Camera](screenshots/camera.png)
+
 ## Technologies Used
 
 - **Programming Language:** Python
